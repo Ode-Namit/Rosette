@@ -1,0 +1,424 @@
+/* --- Base and Font Styles --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #f9e8e8 0%, #f5f0e1 50%, #e8e8f9 100%);
+    background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+    animation: subtleBgShift 20s ease-in-out infinite;
+}
+
+@keyframes subtleBgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 20 Q60 0 70 20 Q80 40 70 60 Q60 80 50 60 Q40 40 50 20" fill="none" stroke="rgba(212, 175, 55, 0.1)" stroke-width="1"/><circle cx="50" cy="50" r="2" fill="rgba(212, 175, 55, 0.2)"/></svg>') repeat;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+    animation: patternFade 10s ease-in-out infinite alternate;
+}
+
+@keyframes patternFade {
+    0% { opacity: 0.1; }
+    100% { opacity: 0.2; }
+}
+
+/* --- Content Visibility & Main Container --- */
+.hidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+#content {
+    width: 100%;
+    padding: 40px 0;
+    transition: opacity 1.5s ease-in;
+    animation: pageBreathe 6s ease-in-out infinite;
+}
+
+@keyframes pageBreathe {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.005); }
+    100% { transform: scale(1); }
+}
+
+/* --- Gate Animation Styles (Enhanced) --- */
+#gate-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 100;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gate {
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(circle at center, #2c1a1a, #1a0a0a);
+    transition: transform 2s cubic-bezier(0.86, 0, 0.07, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f0e6e6;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(212, 175, 55, 0.2);
+}
+
+.gate::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, #d4af37, #b8860b, #d4af37);
+    box-shadow: 0 0 10px #d4af37;
+    animation: hingeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes hingeGlow {
+    0% { box-shadow: 0 0 10px #d4af37; }
+    100% { box-shadow: 0 0 20px #ffd700; }
+}
+
+#left-gate::before { right: 0; }
+#right-gate::before { left: 0; }
+
+.gate-text {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+.gate-text h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    margin: 0;
+    color: #d4af37;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.7), 0 0 20px rgba(212, 175, 55, 0.5);
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+    0% { transform: scale(1); text-shadow: 0 0 8px rgba(212, 175, 55, 0.7); }
+    50% { transform: scale(1.05); text-shadow: 0 0 12px rgba(212, 175, 55, 1); }
+    100% { transform: scale(1); text-shadow: 0 0 8px rgba(212, 175, 55, 0.7); }
+}
+
+.click-instruction {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #fff;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+#gate-container:hover .click-instruction {
+    opacity: 1;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+#gate-container.opened .gate-text {
+    opacity: 0;
+}
+
+#left-gate.open { transform: translateX(-100%); }
+#right-gate.open { transform: translateX(100%); }
+
+/* --- Enhanced Section Styling with Scroll Animations --- */
+.poem-section, .ode-container, .message-section, .personal-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    margin: 40px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(8px);
+    transition: opacity 1s ease-out, transform 1s ease-out, filter 1s ease-out;
+}
+
+/* Animation visible state with added scale effect and blur removal */
+.poem-section.visible, .ode-container.visible, .message-section.visible, .personal-section.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1.01);
+    filter: blur(0);
+}
+
+/* Additional hover to remove blur (in case not yet visible) */
+.poem-section:hover, .ode-container:hover, .message-section:hover, .personal-section:hover {
+    filter: blur(0);
+    transition: filter 0.3s ease-out;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2em;
+    color: #d4af37;
+    margin-bottom: 35px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    animation: fadeInScale 1.5s ease-out;
+}
+
+@keyframes fadeInScale {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Light Gradient Animation --- */
+@keyframes lightGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Enhanced Content Boxes --- */
+.poem, .message {
+    width: 88%;
+    max-width: 750px;
+    background: linear-gradient(145deg, rgba(255, 250, 240, 0.92), rgba(240, 230, 200, 0.92));
+    background-size: 200% 200%;
+    animation: lightGradient 10s ease infinite;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(212, 175, 55, 0.1);
+    text-align: center;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    transition: filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: blur(5px);
+}
+
+.personal-message {
+    width: 88%;
+    max-width: 750px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(212, 175, 55, 0.1);
+    text-align: center;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    transition: filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: blur(5px);
+}
+
+.poem:hover, .message:hover, .personal-message:hover {
+    filter: blur(0);
+}
+
+.poem p, .message p, .personal-message p {
+    margin: 0;
+    line-height: 1.85;
+    color: #4a3b2e;
+    font-size: 1.15em;
+    font-family: 'EB Garamond', serif;
+}
+
+/* When section is visible, ensure content boxes are not blurred */
+.poem-section.visible .poem,
+.ode-container.visible .ode, /* Assuming .ode class if needed, adjust as per HTML */
+.message-section.visible .message,
+.personal-section.visible .personal-message {
+    filter: blur(0);
+    transition: filter 1s ease-out;
+}
+
+/* --- Special Styling for Personal Message --- */
+.personal-message {
+    background: linear-gradient(145deg, rgba(240, 248, 255, 0.95), rgba(230, 230, 250, 0.95));
+    border: 2px solid rgba(184, 134, 11, 0.5);
+    animation: personalPulse 3s ease-in-out infinite;
+}
+
+@keyframes personalPulse {
+    0% { transform: scale(1.02); box-shadow: 0 0 25px rgba(212, 175, 55, 0.4); }
+    50% { transform: scale(1.03); box-shadow: 0 0 35px rgba(212, 175, 55, 0.5); }
+    100% { transform: scale(1.02); box-shadow: 0 0 25px rgba(212, 175, 55, 0.4); }
+}
+
+.personal-message p {
+    font-style: italic;
+    color: #5a4a3b;
+    font-size: 1.25em;
+    font-weight: 500;
+}
+
+/* --- ENHANCED CONTENT FONT STYLING --- */
+.poem p, .message p {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.2em;
+    line-height: 1.9;
+    color: #4a3b2e;
+    font-weight: 400;
+    text-align: left;
+}
+
+/* Make the opening quotes in poems more prominent */
+.poem p:last-child {
+    font-style: italic;
+    color: #6b5b4e;
+    border-left: 3px solid #d4af37;
+    padding-left: 20px;
+    margin-top: 20px;
+    animation: quoteFade 2s ease-in;
+}
+
+@keyframes quoteFade {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* --- STRONG EMPHASIS FOR PERSONAL MESSAGE --- */
+.personal-message {
+    background: linear-gradient(145deg, 
+                rgba(255, 240, 245, 0.95), 
+                rgba(255, 228, 225, 0.95),
+                rgba(255, 218, 185, 0.95));
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4),
+                0 12px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    transform: scale(1.02);
+}
+
+/* Add a glowing border effect */
+.personal-message::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #ffd700, #d4af37, #b8860b, #d4af37, #ffd700);
+    border-radius: 21px;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+    0% { 
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        opacity: 0.8;
+    }
+    100% { 
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.9);
+        opacity: 1;
+    }
+}
+
+.personal-message p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6em;
+    font-weight: 600;
+    color: #8b4513;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+}
+
+/* Add emphasis to key words in personal message */
+.personal-message p::before {
+    content: '💫 ';
+    margin-right: 8px;
+}
+
+.personal-message p::after {
+    content: ' 💫';
+    margin-left: 8px;
+}
+
+/* --- ENHANCED SECTION HEADERS --- */
+.personal-section h2 {
+    color: #d4af37;
+    font-size: 3.8em;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.6),
+                 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 50px;
+}
+
+/* --- IMPROVED OVERALL TEXT READABILITY --- */
+.poem, .message {
+    text-align: left;
+    padding: 45px;
+}
+
+.poem h2, .message h2 {
+    text-align: center;
+}
+
+/* Add subtle text effects to poem titles */
+h2 {
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #d4af37, transparent);
+    animation: underlineGrow 1.5s ease-out;
+}
+
+@keyframes underlineGrow {
+    0% { width: 0; }
+    100% { width: 80px; }
+}
+
+/* --- Enhanced Dedication Styling --- */
+#dedication {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2em;
+    color: #d4af37;
+    margin-top: 40px;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.8), 0 0 24px rgba(212, 175, 55, 0.5);
+    animation: glow 3s infinite alternate;
+    font-weight: 500;
+}
+
+@keyframes glow {
+    from { 
+        text-shadow: 0 0 12px rgba(212, 175, 55, 0.8), 0 0 24px rgba(212, 175, 55, 0.5);
+        transform: scale(1);
+    }
+    to { 
+        text-shadow: 0 0 18px rgba(212, 175, 55, 1), 0 0 36px rgba(212, 175, 55, 0.7);
+        transform: scale(1.02);
+    }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    h2 { font-size: 2.5em; }
+    .poem, .message, .personal-message { padding: 30px; font-size: 1em; }
+    .gate-text h2 { font-size: 2rem; }
+    #dedication { font-size: 2.5em; }
+}
